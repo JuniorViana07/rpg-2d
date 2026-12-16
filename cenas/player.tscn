@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://d4aqjmt0rbhqu"]
+
+[ext_resource type="Script" uid="uid://djq0gto13uesj" path="res://player.gd" id="1_8or6t"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_unwft"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kthid"]
+size = Vector2(24, 12)
+
+[node name="Player" type="CharacterBody2D" unique_id=1654301943]
+position = Vector2(320, 180)
+script = ExtResource("1_8or6t")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1164526289]
+sprite_frames = SubResource("SpriteFrames_unwft")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2006676790]
+position = Vector2(0, 30)
+shape = SubResource("RectangleShape2D_kthid")

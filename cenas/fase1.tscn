@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dgy3wlg0xot6c"]
+
+[ext_resource type="PackedScene" uid="uid://d4aqjmt0rbhqu" path="res://cenas/player.tscn" id="1_lwcig"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sydfx"]
+size = Vector2(200, 20)
+
+[node name="Fase1" type="Node2D" unique_id=508482372]
+
+[node name="Player" parent="." unique_id=1654301943 instance=ExtResource("1_lwcig")]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=22394114]
+position = Vector2(400, 180)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=177978519]
+shape = SubResource("RectangleShape2D_sydfx")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=1529209663]
+position = Vector2(250, 300)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1272346893]
+shape = SubResource("RectangleShape2D_sydfx")
