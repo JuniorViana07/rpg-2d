@@ -13,8 +13,13 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kthid"]
 size = Vector2(24, 12)
 
-[node name="Player" type="CharacterBody2D" unique_id=1654301943]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8or6t"]
+size = Vector2(36, 36)
+
+[node name="Player" type="CharacterBody2D" unique_id=1654301943 groups=["player"]]
 position = Vector2(320, 180)
+collision_mask = 3
+motion_mode = 1
 script = ExtResource("1_8or6t")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1164526289]
@@ -24,3 +29,11 @@ animation = &"idle"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2006676790]
 position = Vector2(0, 30)
 shape = SubResource("RectangleShape2D_kthid")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=2075172661]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=2086951108]
+shape = SubResource("RectangleShape2D_8or6t")

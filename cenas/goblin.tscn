@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://ds3hjjb7hj5ye"]
+
+[ext_resource type="Script" uid="uid://d14py4mjjt2yx" path="res://scripts/goblin.gd" id="1_g8scg"]
+[ext_resource type="Texture2D" uid="uid://c8bpuw5l0kd5o" path="res://assets/Void-Megapack V1/Void-Megapack V1/Goblins/GoblinWarrior/base/Goblin Warrior.png" id="2_1o0jw"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1o0jw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fhbmp"]
+size = Vector2(24, 12)
+
+[node name="Goblin" type="CharacterBody2D" unique_id=1599077592]
+collision_layer = 2
+motion_mode = 1
+script = ExtResource("1_g8scg")
+sheet = ExtResource("2_1o0jw")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=532736548]
+sprite_frames = SubResource("SpriteFrames_1o0jw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=812589506]
+position = Vector2(0, 12)
+shape = SubResource("RectangleShape2D_fhbmp")

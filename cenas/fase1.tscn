@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://d4aqjmt0rbhqu" path="res://cenas/player.tscn" id="1_lwcig"]
 [ext_resource type="Texture2D" uid="uid://dvgfku15f5wyg" path="res://assets/Void-Megapack V1/Void-Megapack V1/Goblins/tilsets/Grassland_Tileset.png" id="1_sydfx"]
 [ext_resource type="PackedScene" uid="uid://dioy4latm342q" path="res://cenas/tree.tscn" id="3_2l3w2"]
+[ext_resource type="PackedScene" uid="uid://ds3hjjb7hj5ye" path="res://cenas/goblin.tscn" id="4_qumu4"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lwcig"]
 texture = ExtResource("1_sydfx")
@@ -152,7 +153,7 @@ position = Vector2(650, 180)
 shape = SubResource("RectangleShape2D_l5qqy")
 
 [node name="Tree" parent="." unique_id=2042780890 instance=ExtResource("3_2l3w2")]
-position = Vector2(271, 76)
+position = Vector2(233, 105)
 
 [node name="Tree2" parent="." unique_id=603952863 instance=ExtResource("3_2l3w2")]
 position = Vector2(545, 44)
@@ -162,3 +163,6 @@ position = Vector2(569, 246)
 
 [node name="Tree4" parent="." unique_id=259057336 instance=ExtResource("3_2l3w2")]
 position = Vector2(135, 268)
+
+[node name="Goblin" parent="." unique_id=1599077592 instance=ExtResource("4_qumu4")]
+position = Vector2(500, 100)
