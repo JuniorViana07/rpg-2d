@@ -37,3 +37,10 @@ monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=2086951108]
 shape = SubResource("RectangleShape2D_8or6t")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=59342400]
+limit_left = 0
+limit_top = 0
+limit_right = 3200
+limit_bottom = 360
+position_smoothing_enabled = true
