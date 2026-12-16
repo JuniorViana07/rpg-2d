@@ -8,6 +8,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fhbmp"]
 size = Vector2(24, 12)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1o0jw"]
+size = Vector2(40, 28)
+
 [node name="Goblin" type="CharacterBody2D" unique_id=1599077592]
 collision_layer = 2
 motion_mode = 1
@@ -20,3 +23,11 @@ sprite_frames = SubResource("SpriteFrames_1o0jw")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=812589506]
 position = Vector2(0, 12)
 shape = SubResource("RectangleShape2D_fhbmp")
+
+[node name="Contato" type="Area2D" parent="." unique_id=596925169]
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Contato" unique_id=224973738]
+position = Vector2(0, 32)
+shape = SubResource("RectangleShape2D_1o0jw")

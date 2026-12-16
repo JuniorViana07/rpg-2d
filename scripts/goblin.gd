@@ -4,6 +4,7 @@ const VELOCIDADE = 45.0
 const DISTANCIA_VISAO = 160.0
 const QUADRO = Vector2i(160, 160)
 const FORCA_EMPURRAO = 200.0
+const DANO_CONTATO = 1
 
 # nome: [linha da sheet, qtd de quadros, fps, loop]
 const ANIMACOES = {
@@ -22,6 +23,7 @@ const ANIMACOES = {
 @export var vida = 3
 
 @onready var anim = $AnimatedSprite2D
+@onready var contato = $Contato
 
 var lado = "down"
 var jogador = null
@@ -34,12 +36,11 @@ func _ready():
 	jogador = get_tree().get_first_node_in_group("player")
 	add_to_group("inimigos")
 
-const DANO_CONTATO = 1
-const DISTANCIA_CONTATO = 32.0
-
 func _physics_process(delta):
 	if morto or jogador == null:
 		return
+
+	# levou um golpe: e empurrado e nao persegue nem causa dano por um instante
 	if empurrao.length() > 10:
 		velocity = empurrao
 		move_and_slide()
@@ -63,9 +64,11 @@ func _physics_process(delta):
 
 	move_and_slide()
 
-	# encostou no jogador: causa dano (o jogador tem tempo de invencibilidade)
-	if distancia < DISTANCIA_CONTATO:
-		jogador.receber_dano(DANO_CONTATO)
+	# o Area2D "Contato" detecta o jogador encostando
+	# (o jogador tem tempo de invencibilidade, entao nao leva dano toda hora)
+	for corpo in contato.get_overlapping_bodies():
+		if corpo.has_method("receber_dano"):
+			corpo.receber_dano(DANO_CONTATO)
 
 func receber_dano(dano, origem = Vector2.ZERO):
 	if morto:
