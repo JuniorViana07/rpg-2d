@@ -53,3 +53,4 @@ func _unhandled_input(event):
 		get_tree().change_scene_to_file("res://cenas/menu.tscn")
 	elif acabou:
 		get_tree().reload_current_scene()
+		
