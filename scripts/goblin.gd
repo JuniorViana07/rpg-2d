@@ -3,6 +3,7 @@ extends CharacterBody2D
 const VELOCIDADE = 45.0
 const DISTANCIA_VISAO = 160.0
 const QUADRO = Vector2i(160, 160)
+const FORCA_EMPURRAO = 200.0
 
 # nome: [linha da sheet, qtd de quadros, fps, loop]
 const ANIMACOES = {
@@ -25,6 +26,7 @@ const ANIMACOES = {
 var lado = "down"
 var jogador = null
 var morto = false
+var empurrao = Vector2.ZERO
 
 func _ready():
 	anim.sprite_frames = SpriteUtil.criar_frames(sheet, QUADRO, ANIMACOES)
@@ -35,8 +37,13 @@ func _ready():
 const DANO_CONTATO = 1
 const DISTANCIA_CONTATO = 32.0
 
-func _physics_process(_delta):
+func _physics_process(delta):
 	if morto or jogador == null:
+		return
+	if empurrao.length() > 10:
+		velocity = empurrao
+		move_and_slide()
+		empurrao = empurrao.move_toward(Vector2.ZERO, 700 * delta)
 		return
 
 	var distancia = global_position.distance_to(jogador.global_position)
@@ -60,11 +67,12 @@ func _physics_process(_delta):
 	if distancia < DISTANCIA_CONTATO:
 		jogador.receber_dano(DANO_CONTATO)
 
-func receber_dano(dano):
+func receber_dano(dano, origem = Vector2.ZERO):
 	if morto:
 		return
 	vida -= dano
-	# pisca vermelho ao levar o golpe
+	if origem != Vector2.ZERO:
+		empurrao = (global_position - origem).normalized() * FORCA_EMPURRAO
 	anim.modulate = Color.RED
 	var tween = create_tween()
 	tween.tween_property(anim, "modulate", Color.WHITE, 0.2)
@@ -73,5 +81,7 @@ func receber_dano(dano):
 		remove_from_group("inimigos")
 		velocity = Vector2.ZERO
 		$CollisionShape2D.set_deferred("disabled", true)
+		# 30% de chance de curar 1 de vida ao matar
+		if randf() < 0.3 and jogador.has_method("curar"):
+			jogador.curar(1)
 		tween.tween_callback(queue_free)
-		remove_from_group("inimigos")

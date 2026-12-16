@@ -14,7 +14,7 @@ animations = [{
 size = Vector2(24, 12)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8or6t"]
-size = Vector2(36, 36)
+size = Vector2(45, 45)
 
 [node name="Player" type="CharacterBody2D" unique_id=1654301943 groups=["player"]]
 position = Vector2(320, 180)

@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dn34i20mpboxa"]
+
+[ext_resource type="Script" uid="uid://cyc02jnaevphf" path="res://scripts/chefe.gd" id="1_dvyxv"]
+[ext_resource type="Texture2D" uid="uid://hjphp4yycrjr" path="res://assets/Void-Megapack V1/Void-Megapack V1/Goblins/GoblinChieftan/Goblin_Chieftain_sheet.png" id="2_fptm0"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fptm0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ikn8p"]
+size = Vector2(36, 16)
+
+[node name="Chefe" type="CharacterBody2D" unique_id=98237971]
+collision_layer = 2
+motion_mode = 1
+script = ExtResource("1_dvyxv")
+sheet = ExtResource("2_fptm0")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=225787094]
+sprite_frames = SubResource("SpriteFrames_fptm0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=775860156]
+position = Vector2(0, 46)
+shape = SubResource("RectangleShape2D_ikn8p")

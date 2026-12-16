@@ -6,9 +6,9 @@ signal morreu
 const VELOCIDADE = 100.0
 const SHEET = preload("res://assets/Void-Megapack V1/Void-Megapack V1/Goblins/Barbarian/Barbarian.png")
 const QUADRO = Vector2i(160, 160)
-const VIDA_MAX = 15
+const VIDA_MAX = 50
 const DANO = 1
-const ALCANCE = 28
+const ALCANCE = 36
 
 const DIRECOES = {
 	"right": Vector2.RIGHT,
@@ -89,7 +89,7 @@ func _ao_mudar_quadro():
 	if atacando and anim.animation.begins_with("attack") and anim.frame == 3:
 		for corpo in hitbox.get_overlapping_bodies():
 			if corpo.has_method("receber_dano"):
-				corpo.receber_dano(DANO)
+				corpo.receber_dano(DANO, global_position)
 
 func receber_dano(dano):
 	if invencivel or morto:
@@ -118,3 +118,9 @@ func _ao_terminar_animacao():
 		morreu.emit()
 	elif atacando:
 		atacando = false
+		
+func curar(qtd):
+	if morto:
+		return
+	vida = min(vida + qtd, VIDA_MAX)
+	vida_mudou.emit(vida)

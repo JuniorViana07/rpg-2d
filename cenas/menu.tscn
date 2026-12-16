@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://b1vdk3ff40oa"]
+
+[ext_resource type="Script" uid="uid://jq2otysy5n76" path="res://scripts/menu.gd" id="1_64url"]
+
+[node name="Menu" type="Control" unique_id=627240968]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_64url")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=136088283]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Titulo" type="Label" parent="VBoxContainer" unique_id=406568821]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Orc Slayer"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Instrucoes" type="Label" parent="VBoxContainer" unique_id=282496136]
+layout_mode = 2
+text = "Aperte Enter para jogar
+
+Setas: andar     F: atacar"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer" unique_id=1011633106]
+layout_mode = 2

@@ -172,31 +172,31 @@ position = Vector2(569, 246)
 position = Vector2(135, 268)
 
 [node name="Goblin" parent="." unique_id=1599077592 instance=ExtResource("4_qumu4")]
-position = Vector2(757, 187)
+position = Vector2(1015, 110)
 
 [node name="Goblin2" parent="." unique_id=1418638817 instance=ExtResource("4_qumu4")]
-position = Vector2(763, 107)
+position = Vector2(984, 261)
 
 [node name="Goblin3" parent="." unique_id=1516688689 instance=ExtResource("4_qumu4")]
-position = Vector2(1430, 189)
+position = Vector2(1612, 77)
 
 [node name="Goblin4" parent="." unique_id=128908407 instance=ExtResource("4_qumu4")]
-position = Vector2(1514, 82)
+position = Vector2(1673, 200)
 
 [node name="Goblin5" parent="." unique_id=1718837836 instance=ExtResource("4_qumu4")]
-position = Vector2(1457, 263)
+position = Vector2(1601, 290)
 
 [node name="Goblin6" parent="." unique_id=798768709 instance=ExtResource("4_qumu4")]
-position = Vector2(2723, 226)
+position = Vector2(2679, 211)
 
 [node name="Goblin7" parent="." unique_id=1394896975 instance=ExtResource("4_qumu4")]
-position = Vector2(2728, 138)
+position = Vector2(2678, 136)
 
 [node name="Goblin8" parent="." unique_id=326690047 instance=ExtResource("4_qumu4")]
-position = Vector2(2771, 57)
+position = Vector2(2698, 70)
 
 [node name="Goblin9" parent="." unique_id=82330137 instance=ExtResource("4_qumu4")]
-position = Vector2(2754, 295)
+position = Vector2(2697, 292)
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=744011843]
 
