@@ -22,7 +22,15 @@ func _ready():
 	game_over_label.hide()
 	if vitoria_label:
 		vitoria_label.hide()
-	_atualizar_vida(jogador.vida)
+	_atualizar_vida(jogador.vida) 
+	# limita a camera ao tamanho do mapa pintado na camada Agua
+	var area = $Agua.get_used_rect()
+	var tam = $Agua.tile_set.tile_size
+	var camera = $Player/Camera2D
+	camera.limit_left = area.position.x * tam.x
+	camera.limit_top = area.position.y * tam.y
+	camera.limit_right = area.end.x * tam.x
+	camera.limit_bottom = area.end.y * tam.y
 
 func _process(_delta):
 	var restantes = get_tree().get_nodes_in_group("inimigos").size()
