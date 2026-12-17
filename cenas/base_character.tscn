@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://o30ei7i1j06o"]
+
+[ext_resource type="Script" uid="uid://bgi3e7phtmrvs" path="res://cenas/base_character.gd" id="1_o1rpc"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mcsy8"]
+animations = [{
+"frames": [],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="BaseCharacter" type="CharacterBody2D" unique_id=176313038 node_paths=PackedStringArray("_animation")]
+script = ExtResource("1_o1rpc")
+_animation = NodePath("AnimatedSprite2D")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=834994894]
+sprite_frames = SubResource("SpriteFrames_mcsy8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=408231099]
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

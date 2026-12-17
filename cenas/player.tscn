@@ -25,6 +25,7 @@ script = ExtResource("1_8or6t")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1164526289]
 sprite_frames = SubResource("SpriteFrames_unwft")
 animation = &"idle"
+frame_progress = 0.56352276
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2006676790]
 position = Vector2(0, 30)
