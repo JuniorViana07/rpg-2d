@@ -4,6 +4,7 @@ signal vida_mudou(vida)
 signal morreu
 
 const VELOCIDADE = 100.0
+const VELOCIDADE_RAPIDA = 180.0
 const SHEET = preload("res://assets/Void-Megapack V1/Void-Megapack V1/Goblins/Barbarian/Barbarian.png")
 const QUADRO = Vector2i(160, 160)
 const VIDA_MAX = 50
@@ -65,7 +66,8 @@ func _physics_process(_delta):
 		return
 
 	var direcao = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
-	velocity = direcao * VELOCIDADE
+	var correndo = Input.is_key_pressed(KEY_SHIFT)
+	velocity = direcao * (VELOCIDADE_RAPIDA if correndo else VELOCIDADE)
 	move_and_slide()
 
 	if direcao != Vector2.ZERO:
