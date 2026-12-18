@@ -9,6 +9,7 @@
 size = Vector2(24, 12)
 
 [node name="Goblin" type="CharacterBody2D" unique_id=1599077592]
+scale = Vector2(1.5, 1.5)
 collision_layer = 2
 motion_mode = 1
 script = ExtResource("1_g8scg")
