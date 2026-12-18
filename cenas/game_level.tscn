@@ -1,12 +1,9 @@
 [gd_scene format=3 uid="uid://dfi3axvn7i1xq"]
 
 [ext_resource type="PackedScene" uid="uid://dgy3wlg0xot6c" path="res://cenas/fase1.tscn" id="1_b5r0v"]
-[ext_resource type="PackedScene" uid="uid://crkrn17g8qbe6" path="res://cenas/protagonista.tscn" id="2_7cgj1"]
 
 [node name="GameLevel" type="Node2D" unique_id=242563077]
 
 [node name="Fase1" parent="." unique_id=508482372 instance=ExtResource("1_b5r0v")]
-
-[node name="Protagonista" parent="." unique_id=176313038 instance=ExtResource("2_7cgj1")]
-position = Vector2(61, 127)
-scale = Vector2(3, 3)
+y_sort_enabled = false
+proxima_fase = "uid://curt4ud8aix4m"

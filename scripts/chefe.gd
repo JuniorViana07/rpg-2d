@@ -28,6 +28,10 @@ var morto = false
 var empurrao = Vector2.ZERO
 
 func _ready():
+	add_to_group("inimigos") # ou remova essa linha se nao usar grupo para inimigos
+	motion_mode = MOTION_MODE_FLOATING
+	collision_layer = 2  # MANTEM o goblin na camada 2 (inimigos)
+	collision_mask = 1 | 2 | 4  # equivale a 7 (colide com player, outros inimigos e arvores)
 	vida_max = vida
 	barra.iniciar(vida_max)
 	anim.sprite_frames = SpriteUtil.criar_frames(sheet, QUADRO, ANIMACOES)

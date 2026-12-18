@@ -41,10 +41,12 @@ _data = {
 &"idle": SubResource("Animation_0pp7d")
 }
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_0a2hk"]
-size = Vector2(64, 64)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0a2hk"]
+radius = 20.0
+height = 65.0
 
 [node name="Arvore" type="StaticBody2D" unique_id=1976698089]
+collision_layer = 4
 
 [node name="Texture" type="Sprite2D" parent="." unique_id=649706243]
 position = Vector2(-64, -178)
@@ -58,4 +60,4 @@ autoplay = &"idle"
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=17686208]
 position = Vector2(32, 32)
-shape = SubResource("RectangleShape2D_0a2hk")
+shape = SubResource("CapsuleShape2D_0a2hk")

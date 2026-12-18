@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dy2nmnqc48k4f"]
+
+[ext_resource type="Script" uid="uid://dkrofvglo3hh5" path="res://scripts/flecha.gd" id="1_mpn8r"]
+[ext_resource type="Texture2D" uid="uid://cmp1pvknvs1fv" path="res://assets/Tiny RPG Character Asset Pack 01 v2.0 -Free Soldier&Orc/Arrow(Projectile)/Arrow01(100x100).png" id="2_5684m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1wwmy"]
+size = Vector2(18, 5)
+
+[node name="Flecha" type="Area2D" unique_id=1319167952]
+script = ExtResource("1_mpn8r")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=570520376]
+position = Vector2(0, -1)
+scale = Vector2(2, 2)
+texture = ExtResource("2_5684m")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1036068099]
+position = Vector2(3, 0.49999905)
+scale = Vector2(3, 3)
+shape = SubResource("RectangleShape2D_1wwmy")

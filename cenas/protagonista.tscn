@@ -356,7 +356,7 @@ _space_attack_name = "Shotter"
 [node name="AnimatedSprite2D" parent="." index="0" unique_id=834994894]
 position = Vector2(0, -7)
 sprite_frames = SubResource("SpriteFrames_hu05t")
-animation = &"Idle"
+animation = &"Attack2"
 
 [node name="CollisionShape2D" parent="." index="1" unique_id=408231099]
 rotation = 1.5707964

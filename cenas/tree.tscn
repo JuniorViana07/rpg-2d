@@ -6,6 +6,7 @@
 size = Vector2(20, 16)
 
 [node name="Tree" type="StaticBody2D" unique_id=2042780890]
+collision_layer = 4
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2142452107]
 texture = ExtResource("1_bu2go")
