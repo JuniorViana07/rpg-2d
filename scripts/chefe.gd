@@ -15,6 +15,8 @@ const ANIMACOES = {
 	"idle_down": [3, 4, 6, true],
 }
 
+
+
 # arraste o Goblin_Chieftain_sheet.png para este campo no Inspetor
 @export var sheet: Texture2D
 @export var vida = 10

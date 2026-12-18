@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://ersw52cbeor1"]
+
+[ext_resource type="Texture2D" uid="uid://bb2bwpwpyuqrr" path="res://assets/Tiny Swords (Free Pack)/Buildings/Black Buildings/House1.png" id="1_805rv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1ju78"]
+size = Vector2(35.5, 32)
+
+[node name="Casa2" type="StaticBody2D" unique_id=1976698089]
+collision_layer = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1426325924]
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1_805rv")
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=17686208]
+position = Vector2(6.7752654e-07, 21.5)
+rotation = 1.5707964
+scale = Vector2(2, 2)
+shape = SubResource("RectangleShape2D_1ju78")

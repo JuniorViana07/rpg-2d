@@ -349,6 +349,7 @@ height = 10.0
 
 [node name="Protagonista" unique_id=176313038 instance=ExtResource("1_sv1ad")]
 script = ExtResource("2_hu05t")
+_move_speed = 200.0
 _left_attack_name = "Attack1"
 _right_attack_name = "Attack2"
 _space_attack_name = "Shotter"

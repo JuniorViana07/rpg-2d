@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://drqd20fyaawde"]
+
+[ext_resource type="Texture2D" uid="uid://drjiu2sd0spyy" path="res://assets/Tiny Swords (Free Pack)/Buildings/Black Buildings/Barracks.png" id="1_0q84r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eshva"]
+size = Vector2(58, 71)
+
+[node name="Barrakas" type="StaticBody2D" unique_id=1976698089]
+collision_layer = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1426325924]
+position = Vector2(0, -28)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1_0q84r")
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=17686208]
+position = Vector2(-0.9999988, 10)
+rotation = 1.5707964
+scale = Vector2(2, 2)
+shape = SubResource("RectangleShape2D_eshva")

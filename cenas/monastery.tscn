@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cs52wwm8amd5w"]
+
+[ext_resource type="Texture2D" uid="uid://ddqyem1hy3qx8" path="res://assets/Tiny Swords (Free Pack)/Buildings/Black Buildings/Monastery.png" id="1_njj0a"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_616q5"]
+size = Vector2(53, 48)
+
+[node name="Monastery" type="StaticBody2D" unique_id=1976698089]
+collision_layer = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1426325924]
+position = Vector2(0, -50)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1_njj0a")
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=17686208]
+position = Vector2(-0.9999988, 16)
+rotation = 1.5707964
+scale = Vector2(2, 2)
+shape = SubResource("RectangleShape2D_616q5")
