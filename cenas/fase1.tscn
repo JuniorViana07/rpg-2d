@@ -9,11 +9,13 @@
 [ext_resource type="Texture2D" uid="uid://ca286auwsu335" path="res://assets/Tiny Swords (Free Pack)/Terrain/Decorations/Rocks in the Water/Water Rocks_03.png" id="6_20lmj"]
 [ext_resource type="Texture2D" uid="uid://doqp8uqaq723h" path="res://assets/Tiny Swords (Free Pack)/Terrain/Tileset/Tilemap_color1.png" id="7_20lmj"]
 [ext_resource type="Texture2D" uid="uid://scm2078b21os" path="res://assets/Tiny Swords (Free Pack)/Terrain/Tileset/Shadow.png" id="8_3fp15"]
+[ext_resource type="PackedScene" uid="uid://0aou3a6mooht" path="res://cenas/Vida_heroi.tscn" id="10_1w6lh"]
 [ext_resource type="PackedScene" uid="uid://dmcathotwrgve" path="res://cenas/arvore.tscn" id="11_3fp15"]
 [ext_resource type="PackedScene" uid="uid://crkrn17g8qbe6" path="res://cenas/protagonista.tscn" id="11_i8r7k"]
+[ext_resource type="PackedScene" uid="uid://btgk3d2ac23jr" path="res://cenas/barra_inimigos.tscn" id="11_ke6da"]
 [ext_resource type="PackedScene" uid="uid://ds3hjjb7hj5ye" path="res://cenas/goblin.tscn" id="12_i8r7k"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ecydo"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wkvgs"]
 resource_name = "agua"
 texture = ExtResource("2_32upe")
 texture_region_size = Vector2i(64, 64)
@@ -22,7 +24,7 @@ texture_region_size = Vector2i(64, 64)
 [sub_resource type="TileSet" id="TileSet_lt1qc"]
 tile_size = Vector2i(64, 64)
 physics_layer_0/collision_layer = 1
-sources/0 = SubResource("TileSetAtlasSource_ecydo")
+sources/0 = SubResource("TileSetAtlasSource_wkvgs")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rgdpo"]
 resource_name = "espuma"
@@ -361,7 +363,11 @@ tile_set = SubResource("TileSet_sydfx")
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=744011843]
 
+[node name="BarraVidaHeroi" parent="HUD" unique_id=291907641 instance=ExtResource("10_1w6lh")]
+offset_transform_position = Vector2(19, 12)
+
 [node name="VidaLabel" type="Label" parent="HUD" unique_id=831430727]
+visible = false
 offset_left = 8.0
 offset_top = 8.0
 offset_right = 48.0
@@ -382,11 +388,18 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="InimigosLabel" type="Label" parent="HUD" unique_id=1224268461]
+visible = false
 offset_left = 8.0
 offset_top = 28.0
 offset_right = 48.0
 offset_bottom = 51.0
 text = "Inimigos: 9"
+
+[node name="BarraInimigos" parent="HUD" unique_id=1434824509 instance=ExtResource("11_ke6da")]
+offset_left = 19.0
+offset_top = 50.0
+offset_right = 123.0
+offset_bottom = 68.0
 
 [node name="Saida" type="Area2D" parent="." unique_id=1919123793]
 

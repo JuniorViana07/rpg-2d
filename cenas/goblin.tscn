@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://d14py4mjjt2yx" path="res://scripts/goblin.gd" id="1_g8scg"]
 [ext_resource type="Texture2D" uid="uid://c8bpuw5l0kd5o" path="res://assets/Void-Megapack V1/Void-Megapack V1/Goblins/GoblinWarrior/base/Goblin Warrior.png" id="2_1o0jw"]
+[ext_resource type="PackedScene" path="res://cenas/barra_vida.tscn" id="3_fhbmp"]
+[ext_resource type="Texture2D" uid="uid://b3nlimyhm3b8w" path="res://assets/ui/barra_vida_fundo.png" id="4_5jscv"]
+[ext_resource type="Texture2D" uid="uid://bu11gfqn3reqm" path="res://assets/ui/barra_vida_cheia.png" id="5_iig2t"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_1o0jw"]
 
@@ -20,3 +23,11 @@ sprite_frames = SubResource("SpriteFrames_1o0jw")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=812589506]
 position = Vector2(0, 12)
 shape = SubResource("RectangleShape2D_fhbmp")
+
+[node name="BarraVida" parent="." unique_id=587137006 instance=ExtResource("3_fhbmp")]
+offset_left = -12.0
+offset_top = -48.0
+offset_right = -11.0
+offset_bottom = -47.0
+texture_under = ExtResource("4_5jscv")
+texture_progress = ExtResource("5_iig2t")

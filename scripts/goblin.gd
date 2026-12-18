@@ -22,6 +22,7 @@ const ANIMACOES = {
 @export var vida = 3
 
 @onready var anim = $AnimatedSprite2D
+@onready var barra = $BarraVida
 
 var lado = "down"
 var jogador = null
@@ -33,6 +34,7 @@ func _ready():
 	anim.play("idle_down")
 	jogador = get_tree().get_first_node_in_group("player")
 	add_to_group("inimigos")
+	barra.iniciar(vida)
 
 const DANO_CONTATO = 1
 const DISTANCIA_CONTATO = 32.0
@@ -71,6 +73,7 @@ func receber_dano(dano, origem = Vector2.ZERO):
 	if morto:
 		return
 	vida -= dano
+	barra.atualizar(vida)
 	if origem != Vector2.ZERO:
 		empurrao = (global_position - origem).normalized() * FORCA_EMPURRAO
 	anim.modulate = Color.RED
@@ -80,6 +83,7 @@ func receber_dano(dano, origem = Vector2.ZERO):
 		morto = true
 		remove_from_group("inimigos")
 		velocity = Vector2.ZERO
+		barra.visible = false
 		$CollisionShape2D.set_deferred("disabled", true)
 		# 30% de chance de curar 1 de vida ao matar
 		if randf() < 0.3 and jogador.has_method("curar"):

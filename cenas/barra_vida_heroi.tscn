@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bqshfv6lp04kw"]
+
+[ext_resource type="Texture2D" uid="uid://bsdnjnmn8impd" path="res://assets/Void-Megapack V1/Void-Megapack V1/Goblins/UI-/healthbar_barbarian.png" id="1_8bs6n"]
+[ext_resource type="Texture2D" uid="uid://simvnv6c4n2" path="res://assets/Void-Megapack V1/Void-Megapack V1/Goblins/UI-/healthbarconceptsbar.png" id="2_o4cj6"]
+[ext_resource type="Script" uid="uid://dhypv47n4go4a" path="res://scripts/barra_vida.gd" id="3_o4cj6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aem0h"]
+atlas = ExtResource("2_o4cj6")
+region = Rect2(145, 79, 238, 42)
+
+[node name="BarraVidaHeroi" type="TextureProgressBar" unique_id=1940639915]
+texture_filter = 2
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(0.35, 0.35)
+texture_under = ExtResource("1_8bs6n")
+texture_progress = SubResource("AtlasTexture_aem0h")
+texture_progress_offset = Vector2(145, 79)
+script = ExtResource("3_o4cj6")
