@@ -6,7 +6,7 @@
 [sub_resource type="SpriteFrames" id="SpriteFrames_fptm0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ikn8p"]
-size = Vector2(36, 16)
+size = Vector2(72, 28)
 
 [node name="Chefe" type="CharacterBody2D" unique_id=98237971]
 collision_layer = 2
@@ -18,5 +18,5 @@ sheet = ExtResource("2_fptm0")
 sprite_frames = SubResource("SpriteFrames_fptm0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=775860156]
-position = Vector2(0, 46)
+position = Vector2(0, 40)
 shape = SubResource("RectangleShape2D_ikn8p")

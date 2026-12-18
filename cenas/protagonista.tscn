@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://crkrn17g8qbe6"]
 
 [ext_resource type="PackedScene" uid="uid://o30ei7i1j06o" path="res://cenas/base_character.tscn" id="1_sv1ad"]
+[ext_resource type="Script" uid="uid://vn0r3w0hu4og" path="res://cenas/protagonista.gd" id="2_hu05t"]
 [ext_resource type="Texture2D" uid="uid://cb4ql8nhqbvnu" path="res://assets/Tiny RPG Character Asset Pack 01 v2.0 -Free Soldier&Orc/Characters(100x100 split)/Soldier/Soldier with shadows/Soldier.png" id="2_rdncd"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hu05t"]
@@ -347,6 +348,7 @@ radius = 2.0
 height = 10.0
 
 [node name="Protagonista" unique_id=176313038 instance=ExtResource("1_sv1ad")]
+script = ExtResource("2_hu05t")
 _left_attack_name = "Attack1"
 _right_attack_name = "Attack2"
 _space_attack_name = "Shotter"

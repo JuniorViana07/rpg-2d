@@ -4,7 +4,7 @@ const VELOCIDADE = 60.0
 const DISTANCIA_VISAO = 240.0
 const QUADRO = Vector2i(128, 128)
 const DANO_CONTATO = 1
-const DISTANCIA_CONTATO = 38.0
+const DISTANCIA_CONTATO = 50
 const FORCA_EMPURRAO = 220.0
 
 # nome: [linha da sheet, qtd de quadros, fps, loop]
@@ -65,7 +65,9 @@ func _physics_process(delta):
 	move_and_slide()
 
 	# encostou no jogador: causa dano
-	if distancia < DISTANCIA_CONTATO:
+	# o contato e medido dos pes do chefe (centro + 40 px para baixo)
+	var distancia_pes = (global_position + Vector2(0, 40)).distance_to(jogador.global_position)
+	if distancia_pes < DISTANCIA_CONTATO:
 		jogador.receber_dano(DANO_CONTATO)
 
 func receber_dano(dano, origem = Vector2.ZERO):
