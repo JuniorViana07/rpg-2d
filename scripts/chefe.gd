@@ -20,6 +20,7 @@ const ANIMACOES = {
 @export var vida = 10
 
 @onready var anim = $AnimatedSprite2D
+@onready var barra = $BarraVida
 
 var vida_max = 0
 var jogador = null
@@ -28,6 +29,7 @@ var empurrao = Vector2.ZERO
 
 func _ready():
 	vida_max = vida
+	barra.iniciar(vida_max)
 	anim.sprite_frames = SpriteUtil.criar_frames(sheet, QUADRO, ANIMACOES)
 	anim.play("idle_down")
 	jogador = get_tree().get_first_node_in_group("player")
@@ -72,6 +74,7 @@ func receber_dano(dano, origem = Vector2.ZERO):
 	if morto:
 		return
 	vida -= dano
+	barra.atualizar(vida)
 	if origem != Vector2.ZERO:
 		empurrao = (global_position - origem).normalized() * FORCA_EMPURRAO
 	anim.modulate = Color.RED
@@ -79,6 +82,7 @@ func receber_dano(dano, origem = Vector2.ZERO):
 	tween.tween_property(anim, "modulate", Color.WHITE, 0.2)
 	if vida <= 0:
 		morto = true
+		barra.visible = false
 		remove_from_group("inimigos")
 		velocity = Vector2.ZERO
 		$CollisionShape2D.set_deferred("disabled", true)

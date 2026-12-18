@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://cyc02jnaevphf" path="res://scripts/chefe.gd" id="1_dvyxv"]
 [ext_resource type="Texture2D" uid="uid://hjphp4yycrjr" path="res://assets/Void-Megapack V1/Void-Megapack V1/Goblins/GoblinChieftan/Goblin_Chieftain_sheet.png" id="2_fptm0"]
+[ext_resource type="PackedScene" path="res://cenas/barra_vida.tscn" id="3_ww86j"]
+[ext_resource type="Texture2D" uid="uid://b8d37d8bo00n7" path="res://assets/ui/barra_vida_fundo.png" id="4_86vrg"]
+[ext_resource type="Texture2D" uid="uid://bptkodd2pjtmb" path="res://assets/ui/barra_vida_cheia.png" id="5_uxqsj"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_fptm0"]
 
@@ -16,6 +19,15 @@ sheet = ExtResource("2_fptm0")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=225787094]
 sprite_frames = SubResource("SpriteFrames_fptm0")
+
+[node name="BarraVida" parent="." unique_id=1611952954 instance=ExtResource("3_ww86j")]
+offset_left = -12.0
+offset_top = -48.0
+offset_right = 12.0
+offset_bottom = -42.0
+scale = Vector2(2, 2)
+texture_under = ExtResource("4_86vrg")
+texture_progress = ExtResource("5_uxqsj")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=775860156]
 position = Vector2(0, 46)

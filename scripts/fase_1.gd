@@ -7,6 +7,8 @@ extends Node2D
 
 @onready var jogador = $Player
 @onready var vida_label = $HUD/VidaLabel
+@onready var barra_vida = $HUD/VidaHeroi
+@onready var barra_inimigos = $HUD/BarraInimigos
 @onready var inimigos_label = $HUD/InimigosLabel
 @onready var game_over_label = $HUD/GameOverLabel
 @onready var vitoria_label = get_node_or_null("HUD/VitoriaLabel")
@@ -14,6 +16,8 @@ extends Node2D
 
 var acabou = false
 var venceu = false
+var restantes_anterior = -1
+static var vida_carregada = -1
 
 func _ready():
 	jogador.vida_mudou.connect(_atualizar_vida)
@@ -22,18 +26,27 @@ func _ready():
 	game_over_label.hide()
 	if vitoria_label:
 		vitoria_label.hide()
-	_atualizar_vida(jogador.vida)
+	if vida_carregada > 0:
+		jogador.vida = vida_carregada
+		vida_carregada = -1
+	barra_vida.iniciar(jogador.VIDA_MAX)
+	barra_vida.value = jogador.vida
+	restantes_anterior = get_tree().get_nodes_in_group("inimigos").size()
+	barra_inimigos.iniciar(restantes_anterior)
 
 func _process(_delta):
 	var restantes = get_tree().get_nodes_in_group("inimigos").size()
 	inimigos_label.text = "Inimigos: " + str(restantes)
+	if restantes != restantes_anterior:
+		restantes_anterior = restantes
+		barra_inimigos.atualizar(restantes)
 	if ultima_fase and restantes == 0 and not venceu and not acabou:
 		venceu = true
 		if vitoria_label:
 			vitoria_label.show()
 
 func _atualizar_vida(vida):
-	vida_label.text = "Vida: " + str(vida)
+	barra_vida.atualizar(vida)
 
 func _ao_morrer():
 	acabou = true
@@ -44,6 +57,7 @@ func _ao_entrar_na_saida(corpo):
 	if corpo != jogador or proxima_fase == "":
 		return
 	if get_tree().get_nodes_in_group("inimigos").size() == 0:
+		vida_carregada = jogador.vida
 		get_tree().change_scene_to_file(proxima_fase)
 
 func _unhandled_input(event):

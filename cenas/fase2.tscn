@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://dioy4latm342q" path="res://cenas/tree.tscn" id="4_kpmld"]
 [ext_resource type="PackedScene" uid="uid://ds3hjjb7hj5ye" path="res://cenas/goblin.tscn" id="5_mytbp"]
 [ext_resource type="PackedScene" uid="uid://dn34i20mpboxa" path="res://cenas/chefe.tscn" id="6_u0wwy"]
+[ext_resource type="PackedScene" uid="uid://bm4ei6w3lhtxn" path="res://cenas/Vida_heroi.tscn" id="6_xlps0"]
+[ext_resource type="PackedScene" path="res://cenas/barra_inimigos.tscn" id="7_kpmld"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lwcig"]
 texture = ExtResource("2_u0wwy")
@@ -211,6 +213,7 @@ position = Vector2(2713, 81)
 [node name="HUD" type="CanvasLayer" parent="." unique_id=744011843]
 
 [node name="VidaLabel" type="Label" parent="HUD" unique_id=831430727]
+visible = false
 offset_left = 8.0
 offset_top = 8.0
 offset_right = 48.0
@@ -244,11 +247,26 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="InimigosLabel" type="Label" parent="HUD" unique_id=1224268461]
+visible = false
 offset_left = 8.0
-offset_top = 28.0
-offset_right = 48.0
-offset_bottom = 51.0
+offset_top = 56.0
+offset_right = 92.0
+offset_bottom = 79.0
 text = "Inimigos: 9"
+
+[node name="VidaHeroi" parent="HUD" unique_id=291907641 instance=ExtResource("6_xlps0")]
+offset_left = 19.0
+offset_top = 5.0
+offset_right = 819.0
+offset_bottom = 405.0
+scale = Vector2(0.325, 0.325)
+
+[node name="BarraInimigos" parent="HUD" unique_id=342802051 instance=ExtResource("7_kpmld")]
+offset_left = 19.0
+offset_top = 65.0
+offset_right = 123.0
+offset_bottom = 83.0
+offset_transform_scale = Vector2(1.3, 1.3)
 
 [node name="Saida" type="Area2D" parent="." unique_id=1919123793]
 

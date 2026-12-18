@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/barra_vida.gd" id="1_barra"]
+[ext_resource type="Texture2D" path="res://assets/ui/barra_vida_fundo.png" id="2_fundo"]
+[ext_resource type="Texture2D" path="res://assets/ui/barra_vida_cheia.png" id="3_cheia"]
+
+[node name="BarraVida" type="TextureProgressBar"]
+mouse_filter = 2
+value = 100.0
+texture_under = ExtResource("2_fundo")
+texture_progress = ExtResource("3_cheia")
+texture_progress_offset = Vector2(1, 1)
+script = ExtResource("1_barra")
