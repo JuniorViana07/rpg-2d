@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://o30ei7i1j06o"]
 
-[ext_resource type="Script" uid="uid://bgi3e7phtmrvs" path="res://cenas/base_character.gd" id="1_o1rpc"]
+[ext_resource type="Script" uid="uid://bgi3e7phtmrvs" path="res://scripts/base_character.gd" id="1_o1rpc"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_mcsy8"]
 animations = [{
