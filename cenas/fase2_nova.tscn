@@ -10,7 +10,9 @@
 [ext_resource type="Texture2D" uid="uid://scm2078b21os" path="res://assets/Tiny Swords (Free Pack)/Terrain/Tileset/Shadow.png" id="8_h67ix"]
 [ext_resource type="Texture2D" uid="uid://dvgfku15f5wyg" path="res://assets/Void-Megapack V1/Void-Megapack V1/Goblins/tilsets/Grassland_Tileset.png" id="9_ioa4e"]
 [ext_resource type="PackedScene" uid="uid://dmcathotwrgve" path="res://cenas/arvore.tscn" id="10_4ci8s"]
+[ext_resource type="PackedScene" uid="uid://0aou3a6mooht" path="res://cenas/Vida_heroi.tscn" id="10_p2mhg"]
 [ext_resource type="PackedScene" uid="uid://crkrn17g8qbe6" path="res://cenas/protagonista.tscn" id="11_n0tbb"]
+[ext_resource type="PackedScene" uid="uid://btgk3d2ac23jr" path="res://cenas/barra_inimigos.tscn" id="11_rgfs0"]
 [ext_resource type="PackedScene" uid="uid://ds3hjjb7hj5ye" path="res://cenas/goblin.tscn" id="12_l8tf7"]
 [ext_resource type="PackedScene" uid="uid://dn34i20mpboxa" path="res://cenas/chefe.tscn" id="13_ppxbp"]
 
@@ -364,6 +366,7 @@ tile_set = SubResource("TileSet_sydfx")
 [node name="HUD" type="CanvasLayer" parent="." unique_id=744011843]
 
 [node name="VidaLabel" type="Label" parent="HUD" unique_id=831430727]
+visible = false
 offset_left = 8.0
 offset_top = 8.0
 offset_right = 48.0
@@ -384,6 +387,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="InimigosLabel" type="Label" parent="HUD" unique_id=1224268461]
+visible = false
 offset_left = 8.0
 offset_top = 28.0
 offset_right = 48.0
@@ -402,6 +406,15 @@ Você derrotou a invasão e salvou sua família.
 Aperte Enter para voltar ao menu"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="BarraVidaHeroi" parent="HUD" unique_id=291907641 instance=ExtResource("10_p2mhg")]
+offset_transform_position = Vector2(19, 12)
+
+[node name="BarraInimigos" parent="HUD" unique_id=1434824509 instance=ExtResource("11_rgfs0")]
+offset_left = 19.0
+offset_top = 50.0
+offset_right = 123.0
+offset_bottom = 68.0
 
 [node name="Saida" type="Area2D" parent="." unique_id=1919123793]
 

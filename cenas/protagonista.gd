@@ -4,7 +4,7 @@ signal vida_mudou(vida)
 signal morreu
 
 const CENA_FLECHA = preload("res://cenas/flecha.tscn")
-const VIDA_MAX = 30
+const VIDA_MAX = 70
 const DANO = 1
 const ESCALA = 3.0
 const ALCANCE = 30.0
